@@ -1,0 +1,23 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil de {{ profil.pseudo }}{% endblock %}
+
+{% block body %}
+    <h1>Profil de {{ profil.pseudo }}</h1>
+    <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
+
+    {% include 'profil/_carte.html.twig' %}
+
+    <h2>Description</h2>
+    <p>{{ profil.description }}</p>
+
+    <p>
+        Inscription :
+        {{ profil.dateInscription|date('d/m/Y à H:i') }}
+    </p>
+
+    <a href="{{ path('profil_index') }}">
+        Retour à la liste
+    </a>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des profils{% endblock %}
+
+{% block body %}
+    <h1>Liste des profils</h1>
+    <form method="get" action="{{ path('profil_index') }}">
+        <label for="ville">Ville :</label>
+        <input
+            type="text"
+            id="ville"
+            name="ville"
+            value="{{ ville }}"
+            placeholder="Ex : Brest"
+        >
+
+        <label for="pseudo">Pseudo :</label>
+        <input
+            type="text"
+            id="pseudo"
+            name="pseudo"
+            value="{{ pseudo }}"
+            placeholder="Ex : 29"
+        >
+
+        <button type="submit">Rechercher</button>
+        <a href="{{ path('profil_index') }}">Réinitialiser</a>
+    </form>
+    {% if profils is empty %}
+        <p>Aucun profil</p>
+    {% else %}
+        {% for profil in profils %}
+            {% include 'profil/_carte.html.twig' with {profil: profil} %}
+        {% endfor %}
+    {% endif %}
+    <a href="{{ path('profil_nouveau') }}">Nouveau profil</a>
+    {% for profil in profils %}
+        {% include 'profil/_carte.html.twig' with {
+            profil: profil
+        } %}
+    {% else %}
+        <p>Aucun profil disponible.</p>
+    {% endfor %}
+{% endblock %}
