@@ -6,6 +6,13 @@
 
     <p>Ville : {{ profil.ville }}</p>
 
+    <p>
+        {{ profil.description|length > 80
+            ? profil.description|slice(0, 80) ~ '…'
+            : profil.description
+        }}
+    </p>
+
     <a href="{{ path('profil_show', {id: profil.id}) }}">
         Voir
     </a>

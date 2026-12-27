@@ -1,11 +1,23 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Profil de {{ profil.pseudo }}{% endblock %}
 
 {% block body %}
     <h1>Profil de {{ profil.pseudo }}</h1>
-    <a href="{{ path('profil_modifier', {id: profil.id}) }}">Modifier</a>
+
+    {% if profilCourant and profilCourant.id != profil.id %}
+        {% if match %}
+            <p>💚 Vous avez un match !</p>
+        {% endif %}
+
+        {% if envoye %}
+            <p>❤️ Vous avez envoyé un cœur à ce profil.</p>
+        {% endif %}
+
+        {% if recu %}
+            <p>💌 Ce profil vous a envoyé un cœur.</p>
+        {% endif %}
+    {% endif %}
 
     {% include 'profil/_carte.html.twig' %}
 
@@ -17,7 +29,24 @@
         {{ profil.dateInscription|date('d/m/Y à H:i') }}
     </p>
 
-    <a href="{{ path('profil_index') }}">
-        Retour à la liste
-    </a>
+    <div class="actions-profil">
+
+        <div class="action-gauche">
+            {% if profilCourant and profilCourant.id != profil.id and not envoye %}
+                {% include 'profil/_bouton_coeur.html.twig' %}
+            {% endif %}
+        </div>
+
+        <div class="action-centre">
+            <a href="{{ path('profil_modifier', {id: profil.id}) }}">
+                Modifier
+            </a>
+        </div>
+
+        <div class="action-droite">
+            <a href="{{ path('profil_index') }}">
+                Retour à la liste
+            </a>
+        </div>
+    </div>
 {% endblock %}

@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap');
+
+/* ---------- Couleurs ---------- */
+:root {
+    color-scheme: light dark;
+    --fond: #fbf5f9;
+    --surface: #ffffff;
+    --texte: #2b1631;
+    --doux: #6f5a75;
+    --bord: #ead9e6;
+    --rose: #c81e66;
+    --prune: #5b2a6e;
+    --ombre: rgba(91, 42, 110, .16);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fond: #1b1020;
+        --surface: #27182e;
+        --texte: #f6eaf4;
+        --doux: #bfa8c4;
+        --bord: #432c4c;
+        --rose: #e0407f;
+        --prune: #c79be0;
+        --ombre: rgba(0, 0, 0, .4);
+    }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px 20px 60px;
+    background: var(--fond);
+    color: var(--texte);
+    font: 1rem/1.6 'Figtree', system-ui, sans-serif;
+}
+
+h1, h2 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+    line-height: 1.15;
+}
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 32px 0 20px; color: var(--prune); text-align: center; }
+h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+
+a {
+    color: var(--rose);
+    font-weight: 600;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-thickness .15s;
+}
+a:hover { text-decoration-thickness: 3px; }
+
+hr { border: 0; border-top: 1px solid var(--bord); margin: 24px 0; }
+
+/* ---------- Navigation ---------- */
+nav {
+    position: sticky;
+    top: 10px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px var(--ombre);
+}
+nav a {
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--texte);
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+nav a:hover, nav a.actif { background: var(--rose); color: #fff; }
+nav form { margin-left: auto; }
+nav button { padding: 6px 14px; font-size: .9rem; }
+
+/* ---------- Cartes de profil ---------- */
+.carte,
+body > div:not(.example-wrapper):has(> h2),
+body > div:not(.example-wrapper):has(> strong) {
+    position: relative;
+    margin: 18px 0 10px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-left: 6px solid var(--rose);
+    border-radius: 6px 22px 22px 6px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.carte:hover,
+body > div:not(.example-wrapper):has(> h2):hover,
+body > div:not(.example-wrapper):has(> strong):hover,
+body > div:not(.actions-profil):focus-within {
+    transform: translateY(-4px);
+    border-left-color: var(--prune);
+    box-shadow: 0 14px 30px var(--ombre);
+}
+body > div > h2 { margin-top: 0; color: var(--prune); }
+body > div > p { margin: 4px 0; }
+body > div > strong { margin-right: 10px; font-size: 1.15rem; }
+body > div > span { color: var(--doux); }
+body > div > form { margin-top: 12px; }
+
+/* ---------- Formulaires ---------- */
+form[method="get"],
+form[action*="profil"]:not([action*="choisir"]):not([action*="coeur"]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin: 0 0 20px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+}
+label { font-weight: 600; }
+form > label:has(input, textarea) { flex: 1 1 100%; }
+form br { display: none; }
+
+input:not([type="hidden"]), textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 10px 12px;
+    background: var(--fond);
+    color: var(--texte);
+    border: 2px solid var(--bord);
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 400;
+    transition: border-color .2s, box-shadow .2s;
+}
+form[method="get"] > input { width: auto; flex: 1 1 140px; }
+textarea { min-height: 120px; resize: vertical; }
+input:hover, textarea:hover { border-color: var(--prune); }
+input:focus, textarea:focus {
+    outline: 0;
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--rose) 25%, transparent);
+}
+
+/* ---------- Boutons ---------- */
+button {
+    padding: 10px 20px;
+    background: var(--rose);
+    color: #fff;
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    font: 600 1rem 'Figtree', system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .2s, background-color .2s, color .2s;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px var(--ombre); }
+button:active { transform: scale(.95); box-shadow: none; }
+:focus-visible { outline: 3px solid var(--prune); outline-offset: 3px; }
+
+/* Cœur qui bat au survol */
+form[action*="coeur"]:not([action*="retirer"]) button:hover { animation: battement .8s ease-in-out infinite; }
+
+@keyframes battement {
+    0%, 40%, 100% { transform: scale(1); }
+    20%, 60% { transform: scale(1.08); }
+}
+
+/* Actions secondaires */
+nav button,
+form[action*="retirer"] button {
+    background: transparent;
+    color: var(--rose);
+}
+nav button:hover,
+form[action*="retirer"] button:hover { background: var(--rose); color: #fff; }
+
+/* ---------- Messages et badges ---------- */
+.flash-success, .flash-error {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border-left: 6px solid;
+    animation: arrivee .35s ease-out;
+}
+.flash-success { background: #d8f3e4; color: #0d5132; }
+.flash-error { background: #fbdde2; color: #842029; }
+
+@keyframes arrivee { from { opacity: 0; transform: translateY(-10px); } }
+
+.badge {
+    display: inline-block;
+    margin: 4px;
+    padding: 4px 12px;
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    font-size: .85rem;
+}
+
+/* ---------- Tableaux ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+}
+th, td { padding: 12px 16px; text-align: left; border: 0; border-bottom: 1px solid var(--bord); }
+th { background: #5b2a6e; color: #fff; }
+tbody tr { transition: background-color .15s; }
+tbody tr:hover { background: color-mix(in srgb, var(--rose) 12%, transparent); }
+
+/* ---------- Mobile et accessibilité ---------- */
+@media (max-width: 520px) {
+    body { padding: 12px 12px 40px; }
+    nav { position: static; }
+    nav form { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Page Statistiques en rose (seule page avec des tableaux) ---------- */
+
+body:has(> table) h2 { color: var(--prune); }
+
+body:has(> table) > p {
+    margin: 8px 0;
+    padding: 12px 18px;
+    background: color-mix(in srgb, var(--rose) 12%, var(--surface));
+    border-left: 6px solid var(--rose);
+    border-radius: 6px 14px 14px 6px;
+}
+
+body:has(> table) th { background: #c81e66; }
+body:has(> table) table { border: 2px solid var(--rose); }
+body:has(> table) tbody tr:nth-child(even) { background: color-mix(in srgb, var(--rose) 7%, transparent); }
+body:has(> table) tbody tr:hover { background: color-mix(in srgb, var(--rose) 18%, transparent); }
+
+/* ---------- Actions de la page profil ---------- */
+.actions-profil {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+}
+
+.action-gauche {
+    text-align: left;
+    flex: 1;
+}
+
+.action-centre {
+    text-align: center;
+    flex: 1;
+}
+
+.action-droite {
+    text-align: right;
+    flex: 1;
+}
+
+.action-centre form { margin: 0; }
+
+.action-gauche a {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .15s, background-color .2s, color .2s;
+}
+
+.action-gauche a:hover {
+    background: var(--rose);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+    .actions-profil { flex-direction: column; }
+    .action-gauche,
+    .action-centre,
+    .action-droite { text-align: center; }
+}
+
+/* ---------- Badge « Connecté·e » avec point vert ---------- */
+nav strong,
+.en-ligne {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    background: color-mix(in srgb, #22c55e 15%, var(--surface));
+    border: 1px solid #22c55e;
+    border-radius: 999px;
+}
+
+nav strong::before,
+.en-ligne::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: presence 1.8s ease-out infinite;
+}
+
+@keyframes presence {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .7); }
+    100% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+}

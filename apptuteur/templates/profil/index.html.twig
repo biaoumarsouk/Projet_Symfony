@@ -33,7 +33,6 @@
             {% include 'profil/_carte.html.twig' with {profil: profil} %}
         {% endfor %}
     {% endif %}
-    <a href="{{ path('profil_nouveau') }}">Nouveau profil</a>
     {% for profil in profils %}
         {% include 'profil/_carte.html.twig' with {
             profil: profil
