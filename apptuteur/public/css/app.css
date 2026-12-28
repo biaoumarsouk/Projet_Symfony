@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap');
 
-/* ---------- Couleurs ---------- */
 :root {
     color-scheme: light dark;
     --fond: #fbf5f9;
@@ -26,10 +25,13 @@
     }
 }
 
-/* ---------- Base ---------- */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+    box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     max-width: 760px;
@@ -44,8 +46,18 @@ h1, h2 {
     font-family: 'Bricolage Grotesque', system-ui, sans-serif;
     line-height: 1.15;
 }
-h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 32px 0 20px; color: var(--prune); text-align: center; }
-h2 { font-size: 1.45rem; margin: 28px 0 8px; }
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin: 32px 0 20px;
+    color: var(--prune);
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.45rem;
+    margin: 28px 0 8px;
+}
 
 a {
     color: var(--rose);
@@ -54,11 +66,17 @@ a {
     text-decoration-thickness: 1px;
     transition: text-decoration-thickness .15s;
 }
-a:hover { text-decoration-thickness: 3px; }
 
-hr { border: 0; border-top: 1px solid var(--bord); margin: 24px 0; }
+a:hover {
+    text-decoration-thickness: 3px;
+}
 
-/* ---------- Navigation ---------- */
+hr {
+    border: 0;
+    border-top: 1px solid var(--bord);
+    margin: 24px 0;
+}
+
 nav {
     position: sticky;
     top: 10px;
@@ -73,6 +91,7 @@ nav {
     border-radius: 18px;
     box-shadow: 0 8px 24px var(--ombre);
 }
+
 nav a {
     padding: 6px 12px;
     border-radius: 999px;
@@ -80,11 +99,22 @@ nav a {
     text-decoration: none;
     transition: background-color .2s, color .2s;
 }
-nav a:hover, nav a.actif { background: var(--rose); color: #fff; }
-nav form { margin-left: auto; }
-nav button { padding: 6px 14px; font-size: .9rem; }
 
-/* ---------- Cartes de profil ---------- */
+nav a:hover,
+nav a.actif {
+    background: var(--rose);
+    color: #fff;
+}
+
+nav form {
+    margin-left: auto;
+}
+
+nav button {
+    padding: 6px 14px;
+    font-size: .9rem;
+}
+
 .carte,
 body > div:not(.example-wrapper):has(> h2),
 body > div:not(.example-wrapper):has(> strong) {
@@ -97,6 +127,7 @@ body > div:not(.example-wrapper):has(> strong) {
     border-radius: 6px 22px 22px 6px;
     transition: transform .2s, box-shadow .2s, border-color .2s;
 }
+
 .carte:hover,
 body > div:not(.example-wrapper):has(> h2):hover,
 body > div:not(.example-wrapper):has(> strong):hover,
@@ -105,13 +136,29 @@ body > div:not(.actions-profil):focus-within {
     border-left-color: var(--prune);
     box-shadow: 0 14px 30px var(--ombre);
 }
-body > div > h2 { margin-top: 0; color: var(--prune); }
-body > div > p { margin: 4px 0; }
-body > div > strong { margin-right: 10px; font-size: 1.15rem; }
-body > div > span { color: var(--doux); }
-body > div > form { margin-top: 12px; }
 
-/* ---------- Formulaires ---------- */
+body > div > h2 {
+    margin-top: 0;
+    color: var(--prune);
+}
+
+body > div > p {
+    margin: 4px 0;
+}
+
+body > div > strong {
+    margin-right: 10px;
+    font-size: 1.15rem;
+}
+
+body > div > span {
+    color: var(--doux);
+}
+
+body > div > form {
+    margin-top: 12px;
+}
+
 form[method="get"],
 form[action*="profil"]:not([action*="choisir"]):not([action*="coeur"]) {
     display: flex;
@@ -124,11 +171,21 @@ form[action*="profil"]:not([action*="choisir"]):not([action*="coeur"]) {
     border: 1px solid var(--bord);
     border-radius: 18px;
 }
-label { font-weight: 600; }
-form > label:has(input, textarea) { flex: 1 1 100%; }
-form br { display: none; }
 
-input:not([type="hidden"]), textarea {
+label {
+    font-weight: 600;
+}
+
+form[method="get"] > label {
+    flex: 1 1 220px;
+}
+
+form br {
+    display: none;
+}
+
+input:not([type="hidden"]),
+textarea {
     display: block;
     width: 100%;
     margin-top: 4px;
@@ -141,16 +198,29 @@ input:not([type="hidden"]), textarea {
     font-weight: 400;
     transition: border-color .2s, box-shadow .2s;
 }
-form[method="get"] > input { width: auto; flex: 1 1 140px; }
-textarea { min-height: 120px; resize: vertical; }
-input:hover, textarea:hover { border-color: var(--prune); }
-input:focus, textarea:focus {
+
+form[method="get"] > input {
+    width: auto;
+    flex: 1 1 140px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:hover,
+textarea:hover {
+    border-color: var(--prune);
+}
+
+input:focus,
+textarea:focus {
     outline: 0;
     border-color: var(--rose);
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--rose) 25%, transparent);
 }
 
-/* ---------- Boutons ---------- */
 button {
     padding: 10px 20px;
     background: var(--rose);
@@ -161,38 +231,73 @@ button {
     cursor: pointer;
     transition: transform .15s, box-shadow .2s, background-color .2s, color .2s;
 }
-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px var(--ombre); }
-button:active { transform: scale(.95); box-shadow: none; }
-:focus-visible { outline: 3px solid var(--prune); outline-offset: 3px; }
 
-/* Cœur qui bat au survol */
-form[action*="coeur"]:not([action*="retirer"]) button:hover { animation: battement .8s ease-in-out infinite; }
-
-@keyframes battement {
-    0%, 40%, 100% { transform: scale(1); }
-    20%, 60% { transform: scale(1.08); }
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px var(--ombre);
 }
 
-/* Actions secondaires */
+button:active {
+    transform: scale(.95);
+    box-shadow: none;
+}
+
+:focus-visible {
+    outline: 3px solid var(--prune);
+    outline-offset: 3px;
+}
+
+form[action*="coeur"]:not([action*="retirer"]) button:hover {
+    animation: battement .8s ease-in-out infinite;
+}
+
+@keyframes battement {
+    0%, 40%, 100% {
+        transform: scale(1);
+    }
+    20%, 60% {
+        transform: scale(1.08);
+    }
+}
+
 nav button,
 form[action*="retirer"] button {
     background: transparent;
     color: var(--rose);
 }
-nav button:hover,
-form[action*="retirer"] button:hover { background: var(--rose); color: #fff; }
 
-/* ---------- Messages et badges ---------- */
-.flash-success, .flash-error {
+nav button:hover,
+form[action*="retirer"] button:hover {
+    background: var(--rose);
+    color: #fff;
+}
+
+.flash-success,
+.flash-error {
     padding: 14px 18px;
     border-radius: 12px;
-    border-left: 6px solid;
+    border-left: 5px solid;
     animation: arrivee .35s ease-out;
 }
-.flash-success { background: #d8f3e4; color: #0d5132; }
-.flash-error { background: #fbdde2; color: #842029; }
 
-@keyframes arrivee { from { opacity: 0; transform: translateY(-10px); } }
+.flash-success {
+    background: #f9e5ef;
+    color: #7d214d;
+    border-left-color: var(--rose);
+}
+
+.flash-error {
+    background: #f3e8f5;
+    color: #5b2a6e;
+    border-left-color: var(--prune);
+}
+
+@keyframes arrivee {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
 
 .badge {
     display: inline-block;
@@ -203,23 +308,45 @@ form[action*="retirer"] button:hover { background: var(--rose); color: #fff; }
     font-size: .85rem;
 }
 
-/* ---------- Tableaux ---------- */
 table {
     width: 100%;
     border-collapse: collapse;
     background: var(--surface);
     border: 1px solid var(--bord);
 }
-th, td { padding: 12px 16px; text-align: left; border: 0; border-bottom: 1px solid var(--bord); }
-th { background: #5b2a6e; color: #fff; }
-tbody tr { transition: background-color .15s; }
-tbody tr:hover { background: color-mix(in srgb, var(--rose) 12%, transparent); }
 
-/* ---------- Mobile et accessibilité ---------- */
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border: 0;
+    border-bottom: 1px solid var(--bord);
+}
+
+th {
+    background: #5b2a6e;
+    color: #fff;
+}
+
+tbody tr {
+    transition: background-color .15s;
+}
+
+tbody tr:hover {
+    background: color-mix(in srgb, var(--rose) 12%, transparent);
+}
+
 @media (max-width: 520px) {
-    body { padding: 12px 12px 40px; }
-    nav { position: static; }
-    nav form { margin-left: 0; }
+    body {
+        padding: 12px 12px 40px;
+    }
+
+    nav {
+        position: static;
+    }
+
+    nav form {
+        margin-left: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,9 +357,9 @@ tbody tr:hover { background: color-mix(in srgb, var(--rose) 12%, transparent); }
     }
 }
 
-/* ---------- Page Statistiques en rose (seule page avec des tableaux) ---------- */
-
-body:has(> table) h2 { color: var(--prune); }
+body:has(> table) h2 {
+    color: var(--prune);
+}
 
 body:has(> table) > p {
     margin: 8px 0;
@@ -242,12 +369,22 @@ body:has(> table) > p {
     border-radius: 6px 14px 14px 6px;
 }
 
-body:has(> table) th { background: #c81e66; }
-body:has(> table) table { border: 2px solid var(--rose); }
-body:has(> table) tbody tr:nth-child(even) { background: color-mix(in srgb, var(--rose) 7%, transparent); }
-body:has(> table) tbody tr:hover { background: color-mix(in srgb, var(--rose) 18%, transparent); }
+body:has(> table) th {
+    background: #c81e66;
+}
 
-/* ---------- Actions de la page profil ---------- */
+body:has(> table) table {
+    border: 2px solid var(--rose);
+}
+
+body:has(> table) tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--rose) 7%, transparent);
+}
+
+body:has(> table) tbody tr:hover {
+    background: color-mix(in srgb, var(--rose) 18%, transparent);
+}
+
 .actions-profil {
     display: flex;
     justify-content: space-between;
@@ -275,7 +412,9 @@ body:has(> table) tbody tr:hover { background: color-mix(in srgb, var(--rose) 18
     flex: 1;
 }
 
-.action-centre form { margin: 0; }
+.action-centre form {
+    margin: 0;
+}
 
 .action-gauche a {
     display: inline-block;
@@ -293,12 +432,16 @@ body:has(> table) tbody tr:hover { background: color-mix(in srgb, var(--rose) 18
 }
 
 @media (max-width: 520px) {
-    .actions-profil { flex-direction: column; }
+    .actions-profil {
+        flex-direction: column;
+    }
+
     .action-gauche,
     .action-centre,
-    .action-droite { text-align: center; }
+    .action-droite {
+        text-align: center;
+    }
 }
-
 
 .btn-reset {
     display: inline-block;
@@ -314,4 +457,222 @@ body:has(> table) tbody tr:hover { background: color-mix(in srgb, var(--rose) 18
 .btn-reset:hover {
     background: #c81e66;
     color: white;
+}
+
+.form-recherche > h2 {
+    flex: 1 1 100%;
+    margin: 0 0 4px;
+    color: var(--prune);
+    font-size: 1.35rem;
+}
+
+.form-recherche > label {
+    flex: 1 1 220px;
+}
+
+.actions-recherche {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.form-recherche .btn-reset {
+    padding: 8px 20px;
+    background: transparent;
+    color: var(--rose);
+    border: 2px solid var(--rose);
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.form-recherche .btn-reset:hover {
+    background: var(--rose);
+    color: #fff;
+}
+
+@media (max-width: 520px) {
+    .actions-recherche {
+        flex-wrap: wrap;
+    }
+}
+
+body > h2 {
+    color: var(--prune);
+}
+
+.carte .ville {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #f9e5ef;
+    color: #8b2456;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.profil-connecte {
+    margin: 8px 0 18px 16px;
+    padding: 3px 8px;
+    width: fit-content;
+    color: var(--doux);
+    font-size: .82rem;
+    background: rgba(200, 30, 102, 0.05);
+    border-radius: 5px;
+}
+
+.profil-connecte strong {
+    color: var(--prune);
+    font-weight: 600;
+}
+
+.carte-detail .separateur-description {
+    height: 1px;
+    background: var(--bord);
+    margin: 18px 0;
+}
+
+.carte-detail h2 {
+    margin: 0 0 8px;
+    color: var(--prune);
+    font-size: 1.1rem;
+}
+
+.carte-detail p {
+    line-height: 1.7;
+}
+
+.date-inscription {
+    color: var(--doux);
+    font-size: .85rem;
+    margin: 12px 0 20px;
+}
+
+.btn-profil {
+    padding: 7px 14px;
+    background-color: var(--rose);
+    color: #fff;
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    transition: background-color .2s ease;
+}
+
+.btn-profil:hover {
+    background-color: #a51653;
+    border-color: #a51653;
+}
+
+.form-profil {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    margin: 20px 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+}
+
+.form-profil label {
+    display: block;
+    width: 100%;
+}
+
+.form-profil input,
+.form-profil textarea {
+    display: block;
+    width: 100%;
+}
+
+.form-profil-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 35px;
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+.form-profil-actions button,
+.form-profil-actions a {
+    flex: 0 0 auto;
+}
+
+.form-profil-actions button {
+    background: var(--surface);
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    padding: 8px 16px;
+    transition: background-color .2s, color .2s;
+}
+
+.form-profil-actions button:hover {
+    background: var(--rose);
+    color: #fff;
+}
+
+@media (max-width: 520px) {
+    .form-profil-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.coeur-envoye,
+.coeur-recu {
+    margin-bottom: 24px;
+}
+
+.coeur-infos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 8px 0 0;
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--rose) 6%, var(--surface));
+    border-left: 3px solid var(--bord);
+    border-radius: 6px;
+}
+
+.coeur-infos span,
+.coeur-recu > p {
+    color: var(--doux);
+    font-size: .82rem;
+}
+
+.coeur-infos form {
+    margin: 0;
+}
+
+.coeur-infos button {
+    padding: 6px 12px;
+    background: transparent;
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    font-size: .82rem;
+}
+
+.coeur-infos button:hover {
+    background: var(--rose);
+    color: white;
+}
+
+.coeur-recu > p {
+    margin: 8px 0 0 12px;
+}
+
+@media (max-width: 520px) {
+    .coeur-infos {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

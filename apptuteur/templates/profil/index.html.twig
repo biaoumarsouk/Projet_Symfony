@@ -4,27 +4,41 @@
 
 {% block body %}
     <h1>Liste des profils</h1>
-    <form method="get" action="{{ path('profil_index') }}">
-    <input
-        type="text"
-        name="ville"
-        placeholder="Ville"
-        value="{{ app.request.query.get('ville') }}"
-    >
 
-    <input
-        type="text"
-        name="pseudo"
-        placeholder="Pseudo"
-        value="{{ app.request.query.get('pseudo') }}"
-    >
+    <form method="get" action="{{ path('profil_index') }}" class="form-recherche">
+        <h2>Rechercher un profil</h2>
 
-    <button type="submit">Rechercher</button>
+        <label>
+            Ville
+            <input
+                type="text"
+                name="ville"
+                placeholder="Ex. Rennes"
+                value="{{ app.request.query.get('ville') }}"
+            >
+        </label>
 
-    <a href="{{ path('profil_index') }}" class="btn-reset">
-        Réinitialiser
-    </a>
+        <label>
+            Pseudo
+            <input
+                type="text"
+                name="pseudo"
+                placeholder="Pseudo recherché"
+                value="{{ app.request.query.get('pseudo') }}"
+            >
+        </label>
+
+        <div class="actions-recherche">
+            <button type="submit">Rechercher</button>
+
+            <a href="{{ path('profil_index') }}" class="btn-reset">
+                Réinitialiser
+            </a>
+        </div>
     </form>
+
+    <h2>Tous les profils</h2>
+
     {% if profils is empty %}
         <p>Aucun profil</p>
     {% else %}

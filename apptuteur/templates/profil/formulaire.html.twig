@@ -10,33 +10,35 @@
     <p>{{ erreur }}</p>
 {% endfor %}
 
-<form method="post" action="{{ path(action, parametres) }}">
+<form method="post" action="{{ path(action, parametres) }}" class="form-profil">
     <input type="hidden" name="_token" value="{{ csrf_token(token_id) }}">
 
-    <label>Pseudo
+    <label>
+        Pseudo
         <input name="pseudo" maxlength="50" required
                value="{{ valeurs.pseudo|default('') }}">
-    </label><br>
+    </label>
 
-    <label>Date de naissance
+    <label>
+        Date de naissance
         <input type="date" name="dateNaissance" required
                value="{{ valeurs.dateNaissance|default('') }}">
-    </label><br>
+    </label>
 
-    <label>Ville
+    <label>
+        Ville
         <input name="ville" maxlength="100" required
                value="{{ valeurs.ville|default('') }}">
-    </label><br>
+    </label>
 
-    <label>Présentation
+    <label>
+        Présentation
         <textarea name="description" required>{{ valeurs.description|default('') }}</textarea>
-    </label><br>
+    </label>
 
-    <button type="submit">Enregistrer</button>
-    <div class="action-droite">
-            <a href="{{ path('profil_index') }}">
-                Retour à la liste
-            </a>
+    <div class="form-profil-actions">
+        <button type="submit">Enregistrer</button>
+        <a href="{{ path('profil_index') }}">← Retour à la liste</a>
     </div>
 </form>
 

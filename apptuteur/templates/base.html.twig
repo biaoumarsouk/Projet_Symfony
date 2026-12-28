@@ -13,44 +13,52 @@
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
         {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+            <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
+
     <body>
-    {% set route = app.request.attributes.get('_route') %}
-    <nav>  
-        {% if app.session.get('profil_id') %}
-            <a href="{{ path('coeur_mes_coeurs') }}">Mes cœurs</a>
-            <a href="{{ path('profil_decouvrir') }}">Découvrir</a>
-            <a href="{{ path('profil_nouveau') }}">Ajouter</a>
-            <a href="{{ path('stats_index') }}">Statistiques</a>
-        {% endif %}
-        {% if app.session.get('profil_pseudo') %}
-            <form method="post"
-                action="{{ path('demo_deconnexion') }}"
-                style="display:inline">
+        {% set route = app.request.attributes.get('_route') %}
 
-                <input type="hidden"
-                    name="_token"
-                    value="{{ csrf_token('demo_deconnexion') }}">
+        <nav>
+            {% if app.session.get('profil_id') %}
+                <a href="{{ path('profil_decouvrir') }}">Découvrir</a>
+                <a href="{{ path('profil_nouveau') }}">Ajouter</a>
+                <a href="{{ path('coeur_mes_coeurs') }}">Mes cœurs</a>
+                <a href="{{ path('stats_index') }}">Statistiques</a>
+            {% endif %}
 
-                <button type="submit">Changer de profil</button>
-            </form>
-        {% else %}
-            <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
+            {% if app.session.get('profil_pseudo') %}
+                <form method="post"
+                    action="{{ path('demo_deconnexion') }}"
+                    style="display:inline">
+
+                    <input type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('demo_deconnexion') }}">
+
+                    <button type="submit">Changer de profil</button>
+                </form>
+            {% else %}
+                <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
+            {% endif %}
+        </nav>
+
+       {% if app.session.get('profil_pseudo') %}
+            <p class="profil-connecte">
+                Connecté·e en tant que :
+                <strong>{{ app.session.get('profil_pseudo') }}</strong>
+            </p>
         {% endif %}
-    </nav>
-     {% if app.session.get('profil_pseudo') %}
-            Connecté·e :
-            <strong>{{ app.session.get('profil_pseudo') }}</strong>
-    {%endif%}
-    {% for type, messages in app.flashes %}
-    {% for message in messages %}
-        <p class="flash-{{ type }}">{{ message }}</p>
-    {% endfor %}
-    {% endfor %}
-    {% block body %}{% endblock %}
+
+        {% for type, messages in app.flashes %}
+            {% for message in messages %}
+                <p class="flash-{{ type }}">{{ message }}</p>
+            {% endfor %}
+        {% endfor %}
+
+        {% block body %}{% endblock %}
     </body>
 </html>

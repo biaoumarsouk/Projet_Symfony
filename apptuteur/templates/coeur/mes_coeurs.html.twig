@@ -14,32 +14,38 @@
 
     <h2>Cœurs envoyés</h2>
     {% for coeur in envoyes %}
-        {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
+        <div class="coeur-envoye">
+            {% include 'profil/_carte.html.twig' with {profil: coeur.destinataire} %}
 
-        <p>Envoyé le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+            <div class="coeur-infos">
+                <span>Envoyé le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</span>
 
-        <form method="post"
-            action="{{ path('coeur_retirer', {id: coeur.id}) }}">
+                <form method="post"
+                    action="{{ path('coeur_retirer', {id: coeur.id}) }}">
 
-            <input type="hidden"
-                name="_token"
-                value="{{ csrf_token('coeur_retirer_' ~ coeur.id) }}">
+                    <input type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('coeur_retirer_' ~ coeur.id) }}">
 
-            <button type="submit">Retirer ce cœur</button>
-        </form>
+                    <button type="submit">Retirer ce cœur</button>
+                </form>
+            </div>
+        </div>
     {% else %}
         <p>Vous n'avez encore envoyé aucun cœur.</p>
     {% endfor %}
 
     <h2>Cœurs reçus</h2>
     {% for coeur in recus %}
-        {% include 'profil/_carte.html.twig' with {profil: coeur.emetteur} %}
-        <p>Reçu le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+        <div class="coeur-recu">
+            {% include 'profil/_carte.html.twig' with {profil: coeur.emetteur} %}
+            <p>Reçu le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+        </div>
     {% else %}
         <p>Vous n'avez encore reçu aucun cœur.</p>
     {% endfor %}
 
     <a href="{{ path('profil_index') }}">
-        Retour à la liste
+        ← Retour à la liste
     </a>
 {% endblock %}
