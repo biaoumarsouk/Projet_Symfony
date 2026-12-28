@@ -298,3 +298,20 @@ body:has(> table) tbody tr:hover { background: color-mix(in srgb, var(--rose) 18
     .action-centre,
     .action-droite { text-align: center; }
 }
+
+
+.btn-reset {
+    display: inline-block;
+    padding: 8px 14px;
+    background: transparent;
+    color: #c81e66;
+    border: 1px solid #c81e66;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-reset:hover {
+    background: #c81e66;
+    color: white;
+}
