@@ -1,9 +1,10 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap');
 
 :root {
     color-scheme: light dark;
     --fond: #fbf5f9;
-    --surface: #ffffff;
+    --surface: #fff;
     --texte: #2b1631;
     --doux: #6f5a75;
     --bord: #ead9e6;
@@ -48,22 +49,22 @@ h1, h2 {
 }
 
 h1 {
-    font-size: clamp(2rem, 6vw, 3rem);
     margin: 32px 0 20px;
     color: var(--prune);
+    font-size: clamp(2rem, 6vw, 3rem);
     text-align: center;
 }
 
 h2 {
-    font-size: 1.45rem;
     margin: 28px 0 8px;
+    font-size: 1.45rem;
 }
 
 a {
     color: var(--rose);
     font-weight: 600;
-    text-underline-offset: 4px;
     text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     transition: text-decoration-thickness .15s;
 }
 
@@ -72,9 +73,9 @@ a:hover {
 }
 
 hr {
+    margin: 24px 0;
     border: 0;
     border-top: 1px solid var(--bord);
-    margin: 24px 0;
 }
 
 nav {
@@ -159,6 +160,13 @@ body > div > form {
     margin-top: 12px;
 }
 
+body > h2,
+.form-recherche > h2,
+.carte-detail h2,
+body:has(> table) h2 {
+    color: var(--prune);
+}
+
 form[method="get"],
 form[action*="profil"]:not([action*="choisir"]):not([action*="coeur"]) {
     display: flex;
@@ -176,8 +184,14 @@ label {
     font-weight: 600;
 }
 
-form[method="get"] > label {
+form[method="get"] > label,
+.form-recherche > label {
     flex: 1 1 220px;
+}
+
+form[action*="decouvrir"] > div:not(.filtres-actions) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 form br {
@@ -247,19 +261,6 @@ button:active {
     outline-offset: 3px;
 }
 
-form[action*="coeur"]:not([action*="retirer"]) button:hover {
-    animation: battement .8s ease-in-out infinite;
-}
-
-@keyframes battement {
-    0%, 40%, 100% {
-        transform: scale(1);
-    }
-    20%, 60% {
-        transform: scale(1.08);
-    }
-}
-
 nav button,
 form[action*="retirer"] button {
     background: transparent;
@@ -270,6 +271,15 @@ nav button:hover,
 form[action*="retirer"] button:hover {
     background: var(--rose);
     color: #fff;
+}
+
+form[action*="coeur"]:not([action*="retirer"]) button:hover {
+    animation: battement .8s ease-in-out infinite;
+}
+
+@keyframes battement {
+    0%, 40%, 100% { transform: scale(1); }
+    20%, 60% { transform: scale(1.08); }
 }
 
 .flash-success,
@@ -293,10 +303,7 @@ form[action*="retirer"] button:hover {
 }
 
 @keyframes arrivee {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
+    from { opacity: 0; transform: translateY(-10px); }
 }
 
 .badge {
@@ -323,7 +330,7 @@ th, td {
 }
 
 th {
-    background: #5b2a6e;
+    background: var(--prune);
     color: #fff;
 }
 
@@ -335,32 +342,6 @@ tbody tr:hover {
     background: color-mix(in srgb, var(--rose) 12%, transparent);
 }
 
-@media (max-width: 520px) {
-    body {
-        padding: 12px 12px 40px;
-    }
-
-    nav {
-        position: static;
-    }
-
-    nav form {
-        margin-left: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-body:has(> table) h2 {
-    color: var(--prune);
-}
-
 body:has(> table) > p {
     margin: 8px 0;
     padding: 12px 18px;
@@ -370,7 +351,7 @@ body:has(> table) > p {
 }
 
 body:has(> table) th {
-    background: #c81e66;
+    background: var(--rose);
 }
 
 body:has(> table) table {
@@ -385,6 +366,171 @@ body:has(> table) tbody tr:hover {
     background: color-mix(in srgb, var(--rose) 18%, transparent);
 }
 
+.form-recherche > h2 {
+    flex: 1 1 100%;
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+}
+
+.filtres-actions {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+form[action*="decouvrir"] .filtres-actions {
+    justify-content: flex-start;
+}
+
+.filtres-actions button,
+.btn-reinitialiser {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.filtres-actions button {
+    background: var(--rose);
+    color: #fff;
+    border: 1px solid var(--rose);
+}
+
+.filtres-actions button:hover {
+    background: var(--prune);
+    border-color: var(--prune);
+}
+
+.btn-reinitialiser {
+    display: inline-block;
+    background: var(--surface);
+    color: var(--texte);
+    border: 1px solid var(--bord);
+}
+
+.btn-reinitialiser:hover {
+    background: #f9eaf1;
+    color: var(--rose);
+}
+
+.carte .ville {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #f9e5ef;
+    color: #8b2456;
+    border-radius: 20px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.profil-connecte {
+    width: fit-content;
+    margin: 8px 0 18px 16px;
+    padding: 3px 8px;
+    background: rgba(200, 30, 102, .05);
+    color: var(--doux);
+    border-radius: 5px;
+    font-size: .82rem;
+}
+
+.profil-connecte strong {
+    color: var(--prune);
+    font-weight: 600;
+}
+
+.carte-detail .separateur-description {
+    height: 1px;
+    margin: 18px 0;
+    background: var(--bord);
+}
+
+.carte-detail h2 {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+}
+
+.carte-detail p {
+    line-height: 1.7;
+}
+
+.date-inscription {
+    margin: 12px 0 20px;
+    color: var(--doux);
+    font-size: .85rem;
+}
+
+.btn-profil {
+    padding: 7px 14px;
+    background: var(--rose);
+    color: #fff;
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    font-size: .88rem;
+    font-weight: 600;
+    transition: background-color .2s ease;
+}
+
+.btn-profil:hover {
+    background: #a51653;
+    border-color: #a51653;
+}
+
+.form-profil {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    margin: 20px 0;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+}
+
+.form-profil label,
+.form-profil input,
+.form-profil textarea {
+    display: block;
+    width: 100%;
+}
+
+.form-profil-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 10px;
+}
+
+.form-profil-actions button,
+.form-profil-actions a {
+    flex: 0 0 auto;
+}
+
+.form-profil-actions button {
+    padding: 8px 16px;
+    background: var(--surface);
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    transition: background-color .2s, color .2s;
+}
+
+.form-profil-actions button:hover {
+    background: var(--rose);
+    color: #fff;
+}
+
 .actions-profil {
     display: flex;
     justify-content: space-between;
@@ -397,19 +543,19 @@ body:has(> table) tbody tr:hover {
     border-radius: 18px;
 }
 
-.action-gauche {
-    text-align: left;
+.action-gauche,
+.action-centre,
+.action-droite {
     flex: 1;
+    text-align: center;
 }
 
-.action-centre {
-    text-align: center;
-    flex: 1;
+.action-gauche {
+    text-align: left;
 }
 
 .action-droite {
     text-align: right;
-    flex: 1;
 }
 
 .action-centre form {
@@ -429,200 +575,6 @@ body:has(> table) tbody tr:hover {
     background: var(--rose);
     color: #fff;
     transform: translateY(-2px);
-}
-
-@media (max-width: 520px) {
-    .actions-profil {
-        flex-direction: column;
-    }
-
-    .action-gauche,
-    .action-centre,
-    .action-droite {
-        text-align: center;
-    }
-}
-
-.btn-reset {
-    display: inline-block;
-    padding: 8px 14px;
-    background: transparent;
-    color: #c81e66;
-    border: 1px solid #c81e66;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: all 0.2s ease;
-}
-
-.btn-reset:hover {
-    background: #c81e66;
-    color: white;
-}
-
-.form-recherche > h2 {
-    flex: 1 1 100%;
-    margin: 0 0 4px;
-    color: var(--prune);
-    font-size: 1.35rem;
-}
-
-.form-recherche > label {
-    flex: 1 1 220px;
-}
-
-.actions-recherche {
-    display: flex;
-    flex: 1 1 100%;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 12px;
-}
-
-.form-recherche .btn-reset {
-    padding: 8px 20px;
-    background: transparent;
-    color: var(--rose);
-    border: 2px solid var(--rose);
-    border-radius: 999px;
-    font-weight: 600;
-}
-
-.form-recherche .btn-reset:hover {
-    background: var(--rose);
-    color: #fff;
-}
-
-@media (max-width: 520px) {
-    .actions-recherche {
-        flex-wrap: wrap;
-    }
-}
-
-body > h2 {
-    color: var(--prune);
-}
-
-.carte .ville {
-    display: inline-block;
-    padding: 3px 10px;
-    background: #f9e5ef;
-    color: #8b2456;
-    border-radius: 20px;
-    font-size: .85rem;
-    font-weight: 600;
-}
-
-.profil-connecte {
-    margin: 8px 0 18px 16px;
-    padding: 3px 8px;
-    width: fit-content;
-    color: var(--doux);
-    font-size: .82rem;
-    background: rgba(200, 30, 102, 0.05);
-    border-radius: 5px;
-}
-
-.profil-connecte strong {
-    color: var(--prune);
-    font-weight: 600;
-}
-
-.carte-detail .separateur-description {
-    height: 1px;
-    background: var(--bord);
-    margin: 18px 0;
-}
-
-.carte-detail h2 {
-    margin: 0 0 8px;
-    color: var(--prune);
-    font-size: 1.1rem;
-}
-
-.carte-detail p {
-    line-height: 1.7;
-}
-
-.date-inscription {
-    color: var(--doux);
-    font-size: .85rem;
-    margin: 12px 0 20px;
-}
-
-.btn-profil {
-    padding: 7px 14px;
-    background-color: var(--rose);
-    color: #fff;
-    border: 1px solid var(--rose);
-    border-radius: 8px;
-    font-size: .88rem;
-    font-weight: 600;
-    transition: background-color .2s ease;
-}
-
-.btn-profil:hover {
-    background-color: #a51653;
-    border-color: #a51653;
-}
-
-.form-profil {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    width: 100%;
-    margin: 20px 0;
-    padding: 24px;
-    background: var(--surface);
-    border: 1px solid var(--bord);
-    border-radius: 18px;
-}
-
-.form-profil label {
-    display: block;
-    width: 100%;
-}
-
-.form-profil input,
-.form-profil textarea {
-    display: block;
-    width: 100%;
-}
-
-.form-profil-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    gap: 35px;
-    margin-top: 20px;
-    padding-top: 10px;
-}
-
-.form-profil-actions button,
-.form-profil-actions a {
-    flex: 0 0 auto;
-}
-
-.form-profil-actions button {
-    background: var(--surface);
-    color: var(--rose);
-    border: 1px solid var(--rose);
-    border-radius: 8px;
-    padding: 8px 16px;
-    transition: background-color .2s, color .2s;
-}
-
-.form-profil-actions button:hover {
-    background: var(--rose);
-    color: #fff;
-}
-
-@media (max-width: 520px) {
-    .form-profil-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
 }
 
 .coeur-envoye,
@@ -663,7 +615,7 @@ body > h2 {
 
 .coeur-infos button:hover {
     background: var(--rose);
-    color: white;
+    color: #fff;
 }
 
 .coeur-recu > p {
@@ -671,8 +623,51 @@ body > h2 {
 }
 
 @media (max-width: 520px) {
+    body {
+        padding: 12px 12px 40px;
+    }
+
+    nav {
+        position: static;
+    }
+
+    nav form {
+        margin-left: 0;
+    }
+
+    .actions-profil {
+        flex-direction: column;
+    }
+
+    .action-gauche,
+    .action-centre,
+    .action-droite {
+        text-align: center;
+    }
+
+    .form-profil-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     .coeur-infos {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .filtres-actions {
+        flex-wrap: wrap;
+    }
+
+    form[action*="decouvrir"] > div:not(.filtres-actions) {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }

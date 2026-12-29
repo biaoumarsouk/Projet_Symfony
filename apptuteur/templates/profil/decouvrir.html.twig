@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Découvrir des profils{% endblock %}
@@ -42,7 +41,11 @@
             >
         </div>
 
-        <button type="submit">Rechercher</button>
+        <div class="filtres-actions">
+            <button type="submit">Rechercher</button>
+
+            <a href="{{ path('profil_decouvrir') }}" class="btn-reinitialiser">Réinitialiser</a>
+</div>
     </form>
 
     <hr>

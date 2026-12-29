@@ -21,11 +21,11 @@
                 <span>Envoyé le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</span>
 
                 <form method="post"
-                    action="{{ path('coeur_retirer', {id: coeur.id}) }}">
+                      action="{{ path('coeur_retirer', {id: coeur.id}) }}">
 
                     <input type="hidden"
-                        name="_token"
-                        value="{{ csrf_token('coeur_retirer_' ~ coeur.id) }}">
+                           name="_token"
+                           value="{{ csrf_token('coeur_retirer_' ~ coeur.id) }}">
 
                     <button type="submit">Retirer ce cœur</button>
                 </form>
@@ -39,7 +39,10 @@
     {% for coeur in recus %}
         <div class="coeur-recu">
             {% include 'profil/_carte.html.twig' with {profil: coeur.emetteur} %}
-            <p>Reçu le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</p>
+
+            <div class="coeur-infos">
+                <span>Reçu le {{ coeur.dateEnvoi|date('d/m/Y à H:i') }}</span>
+            </div>
         </div>
     {% else %}
         <p>Vous n'avez encore reçu aucun cœur.</p>
