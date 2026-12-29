@@ -1,60 +1,86 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Statistiques{% endblock %}
 
 {% block body %}
+<div class="stats-page">
+
     <h1>Statistiques du site</h1>
 
-    <h2>Vue générale</h2>
-    <p>Profils actifs : {{ nombreProfils }}</p>
-    <p>Nombre total de cœurs : {{ nombreCoeurs }}</p>
+    <section class="stats-section">
+        <h2>Vue générale</h2>
 
-    <h2>Profils actifs par ville</h2>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Ville</th>
-                <th>Nombre de profils</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for ligne in parVille %}
-                <tr>
-                    <td>{{ ligne.ville }}</td>
-                    <td>{{ ligne.nombre }}</td>
-                </tr>
-            {% else %}
-                <tr>
-                    <td colspan="2">Aucune donnée.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+        <div class="stats-overview">
+            <div class="stats-info">
+                <span>Profils actifs</span>
+                <strong>{{ nombreProfils }}</strong>
+            </div>
 
-    <h2>Les profils les plus aimés</h2>
-    <table border="1">
-        <thead>
-            <tr>
-                <th>Pseudo</th>
-                <th>Cœurs reçus</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for ligne in plusAimes %}
+            <div class="stats-info">
+                <span>Nombre total de cœurs</span>
+                <strong>{{ nombreCoeurs }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <h2>Profils actifs par ville</h2>
+
+        <table class="stats-table">
+            <thead>
                 <tr>
-                    <td>{{ ligne.pseudo }}</td>
-                    <td>{{ ligne.nombre }}</td>
+                    <th>Ville</th>
+                    <th>Nombre de profils</th>
                 </tr>
-            {% else %}
+            </thead>
+
+            <tbody>
+                {% for ligne in parVille %}
+                    <tr>
+                        <td>{{ ligne.ville }}</td>
+                        <td>{{ ligne.nombre }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2">Aucune donnée.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="stats-section">
+        <h2>Les profils les plus aimés</h2>
+
+        <table class="stats-table">
+            <thead>
                 <tr>
-                    <td colspan="2">Aucun cœur reçu.</td>
+                    <th>Pseudo</th>
+                    <th>Cœurs reçus</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-     <div class="action-droite">
-            <a href="{{ path('profil_index') }}">
-               ← Retour à la liste
-            </a>
+            </thead>
+
+            <tbody>
+                {% for ligne in plusAimes %}
+                    <tr>
+                        <td>{{ ligne.pseudo }}</td>
+                        <td>{{ ligne.nombre }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="2">Aucun cœur reçu.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <div class="stats-actions">
+        <a href="{{ path('profil_index') }}">
+            ← Retour à la liste
+        </a>
     </div>
+
+</div>
 {% endblock %}

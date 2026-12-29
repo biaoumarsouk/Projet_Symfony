@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap');
 
 :root {
@@ -10,7 +9,7 @@
     --bord: #ead9e6;
     --rose: #c81e66;
     --prune: #5b2a6e;
-    --ombre: rgba(91, 42, 110, .16);
+    --ombre: rgba(91, 42, 110, .12);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -113,7 +112,6 @@ nav form {
 
 nav button {
     padding: 6px 14px;
-    font-size: .9rem;
 }
 
 .carte,
@@ -158,13 +156,6 @@ body > div > span {
 
 body > div > form {
     margin-top: 12px;
-}
-
-body > h2,
-.form-recherche > h2,
-.carte-detail h2,
-body:has(> table) h2 {
-    color: var(--prune);
 }
 
 form[method="get"],
@@ -256,11 +247,6 @@ button:active {
     box-shadow: none;
 }
 
-:focus-visible {
-    outline: 3px solid var(--prune);
-    outline-offset: 3px;
-}
-
 nav button,
 form[action*="retirer"] button {
     background: transparent;
@@ -280,6 +266,11 @@ form[action*="coeur"]:not([action*="retirer"]) button:hover {
 @keyframes battement {
     0%, 40%, 100% { transform: scale(1); }
     20%, 60% { transform: scale(1.08); }
+}
+
+:focus-visible {
+    outline: 3px solid var(--prune);
+    outline-offset: 3px;
 }
 
 .flash-success,
@@ -303,7 +294,10 @@ form[action*="coeur"]:not([action*="retirer"]) button:hover {
 }
 
 @keyframes arrivee {
-    from { opacity: 0; transform: translateY(-10px); }
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
 }
 
 .badge {
@@ -339,31 +333,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background: color-mix(in srgb, var(--rose) 12%, transparent);
-}
-
-body:has(> table) > p {
-    margin: 8px 0;
-    padding: 12px 18px;
-    background: color-mix(in srgb, var(--rose) 12%, var(--surface));
-    border-left: 6px solid var(--rose);
-    border-radius: 6px 14px 14px 6px;
-}
-
-body:has(> table) th {
-    background: var(--rose);
-}
-
-body:has(> table) table {
-    border: 2px solid var(--rose);
-}
-
-body:has(> table) tbody tr:nth-child(even) {
-    background: color-mix(in srgb, var(--rose) 7%, transparent);
-}
-
-body:has(> table) tbody tr:hover {
-    background: color-mix(in srgb, var(--rose) 18%, transparent);
+    background: color-mix(in srgb, var(--rose) 8%, transparent);
 }
 
 .form-recherche > h2 {
@@ -453,6 +423,7 @@ form[action*="decouvrir"] .filtres-actions {
 
 .carte-detail h2 {
     margin: 0 0 8px;
+    color: var(--prune);
     font-size: 1.1rem;
 }
 
@@ -620,6 +591,109 @@ form[action*="decouvrir"] .filtres-actions {
 
 .coeur-recu > p {
     margin: 8px 0 0 12px;
+}
+
+.stats-page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.stats-page h1 {
+    margin: 55px 0 35px;
+    color: var(--prune);
+}
+
+.stats-section {
+    margin-bottom: 38px;
+}
+
+.stats-section h2 {
+    margin-bottom: 15px;
+    color: var(--prune);
+}
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.stats-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 12px;
+}
+
+.stats-info span {
+    color: var(--doux);
+}
+
+.stats-info strong {
+    color: var(--prune);
+    font-size: 1.2rem;
+}
+
+.stats-table {
+    width: 100%;
+    border: 1px solid var(--bord);
+    border-radius: 10px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.stats-table th {
+    padding: 15px 20px;
+    background: var(--prune);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+}
+
+.stats-table td {
+    padding: 15px 20px;
+    color: var(--texte);
+    border-bottom: 1px solid var(--bord);
+}
+
+.stats-table tbody tr:nth-child(even) {
+    background: var(--fond);
+}
+
+.stats-table tbody tr:hover {
+    background: color-mix(in srgb, var(--rose) 5%, var(--surface));
+}
+
+.stats-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.stats-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+    .stats-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-page h1 {
+        margin-top: 35px;
+    }
+
+    .stats-table th,
+    .stats-table td {
+        padding: 12px;
+    }
 }
 
 @media (max-width: 520px) {
